@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement - NextGoal</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #111;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .logo span {
+      color: #f7c600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #f7c600;
+    }
+
+    .paiement {
+      padding: 50px;
+      text-align: center;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background-color: #111;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    input, select {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .btn {
+      background-color: #f7c600;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    /* 🎬 Animation de transition */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      color: #f7c600;
+      font-size: 24px;
+      font-weight: bold;
+      z-index: 999;
+    }
+
+    .loader {
+      border: 6px solid #fff;
+      border-top: 6px solid #f7c600;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête -->
+  <header>
+    <div class="logo">NEXT<span>GOAL</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#produits">Produits</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="paiement.html">Paiement</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Section Paiement -->
+  <section class="paiement">
+    <h2>Paiement sécurisé</h2>
+    <form onsubmit="return false;">
+      <input type="text" placeholder="Nom complet" required>
+      <input type="email" placeholder="Adresse e-mail" required>
+      <input type="text" placeholder="Adresse de livraison" required>
+      <select required>
+        <option value="">Choisir le mode de paiement</option>
+        <option value="carte">Carte bancaire</option>
+        <option value="paypal">PayPal</option>
+        <option value="livraison">Paiement à la livraison</option>
+      </select>
+      <button type="button" class="btn" onclick="startTransition()">Confirmer ma commande</button>
+    </form>
+  </section>
+
+  <!-- Overlay transition -->
+  <div class="overlay" id="overlay">
+    <div>
+      <p>Traitement de votre commande...</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>© 2026 NextGoal | Paiement sécurisé et rapide</p>
+  </footer>
+
+  <!-- Script transition -->
+  <script>
+    function startTransition() {
+      document.getElementById("overlay").style.display = "flex";
+      setTimeout(() => {
+        window.location.href = "confirmation.html";
+      }, 2000); // délai de 2 secondes avant redirection
+    }
+  </script>
+</body>
+</html>

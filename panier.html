@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier - NextGoal</title>
+  <style>
+    /* Style global */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #111;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .logo span {
+      color: #f7c600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #f7c600;
+    }
+
+    /* 🛒 Style de la page panier */
+    .panier {
+      padding: 50px;
+      text-align: center;
+    }
+
+    .panier h2 {
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .panier table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    .panier th, .panier td {
+      border: 1px solid #444;
+      padding: 10px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .panier th {
+      background-color: #111;
+      color: #f7c600;
+    }
+
+    .panier input {
+      width: 60px;
+      text-align: center;
+      border-radius: 5px;
+      border: none;
+      padding: 5px;
+    }
+
+    .total {
+      margin-top: 20px;
+    }
+
+    .total h3 {
+      color: #f7c600;
+      font-size: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #f7c600;
+      color: #000;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .btn:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête -->
+  <header>
+    <div class="logo">NEXT<span>GOAL</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#produits">Produits</a></li>
+        <li><a href="index.html#apropos">À Propos</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="panier.html">Panier</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Section Panier -->
+  <section class="panier">
+    <h2>Votre Panier</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix</th>
+          <th>Quantité</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bandes Adhésives</td>
+          <td>30 DH</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>30 DH</td>
+        </tr>
+        <tr>
+          <td>Sac Sportif</td>
+          <td>25 DH</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>25 DH</td>
+        </tr>
+        <tr>
+          <td>Chaussettes Antidérapantes</td>
+          <td>59 DH</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>59 DH</td>
+        </tr>
+        <tr>
+          <td>Chaussettes Coupées</td>
+          <td>45 DH</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>45 DH</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">
+      <h3>Total : 159 DH</h3>
+      <a href="paiement.html" class="btn">Procéder au paiement</a>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>© 2026 NextGoal | Tous droits réservés</p>
+  </footer>
+</body>
+</html>
